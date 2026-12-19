@@ -46,7 +46,7 @@ def load_dataset():
     tanggal_akhir = pd.Timestamp("2026-10-22")
 
     for etf in daftar_etf:
-        file_path = BASE_DIR / "dataset" / f"{etf}.xlsx"
+        file_path = BASE_DIR / "dataset" / f"{etf.upper()}.xlsx"
         df = pd.read_excel(file_path)
 
         df["Date"] = pd.to_datetime(df["Date"])
