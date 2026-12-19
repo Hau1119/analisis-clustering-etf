@@ -304,10 +304,36 @@ elif halaman == "Hasil Clustering":
         f"{persentase_cluster_1:.1f}%"
     )
 
+    
     st.divider()
 
-    # 3. Visualisasi Distribusi Cluster
-    st.subheader("3. Visualisasi Distribusi Cluster")
+    # 3. Evaluasi Kualitas Clustering
+    st.subheader("3. Evaluasi Kualitas Clustering")
+
+    col1, col2 = st.columns(2)
+
+    col1.metric(
+        "Silhouette Score",
+        "0.5538"
+    )
+
+    col2.metric(
+        "Jumlah Cluster Optimal",
+        "K = 2"
+    )
+
+    st.info(
+        "Nilai Silhouette Score sebesar 0,5538 menunjukkan "
+        "bahwa hasil clustering memiliki kualitas pemisahan "
+        "cluster yang cukup baik. Nilai ini menunjukkan "
+        "adanya struktur pengelompokan yang cukup jelas "
+        "pada data ETF."
+    )
+
+    st.divider()
+
+    # 4. Visualisasi Distribusi Cluster
+    st.subheader("4. Visualisasi Distribusi Cluster")
 
     col1, col2 = st.columns(2)
 
@@ -345,8 +371,8 @@ elif halaman == "Hasil Clustering":
 
     st.divider()
 
-    # 4. Distribusi Cluster Berdasarkan ETF
-    st.subheader("4. Distribusi Cluster Setiap ETF")
+    # 5. Distribusi Cluster Berdasarkan ETF
+    st.subheader("5. Distribusi Cluster Setiap ETF")
 
     tabel_distribusi = pd.crosstab(
         data["ETF"],
@@ -371,8 +397,8 @@ elif halaman == "Hasil Clustering":
 
     st.divider()
 
-    # 5. Data Hasil Clustering
-    st.subheader("5. Data ETF dan Hasil Clustering")
+    # 6. Data Hasil Clustering
+    st.subheader("6. Data ETF dan Hasil Clustering")
 
     st.write(
         "Berikut merupakan data ETF yang telah "
@@ -384,6 +410,7 @@ elif halaman == "Hasil Clustering":
         use_container_width=True,
         height=450
     )
+
 
 
 
